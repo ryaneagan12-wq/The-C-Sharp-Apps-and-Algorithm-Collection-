@@ -1,19 +1,29 @@
 ﻿using System;
 using System.IO;
+using System.Collections.Generic;
 
 namespace DOOM_SORT
 {
     class Doom_Sort
     {
-        static void main(string[] args)
+        static void Main(string[] args)
         {
-            List<int> numbers = new List<int>([5,2,9,1]);
+            List<int> numbers = new List<int>([4,2,4,1]);
+            List<int> sorted = DoomBots(numbers);
+            Console.WriteLine(string.Join(",", sorted)); 
+
         }
 
-        public List<int> DoomBots(List<int> Array)
+        static List<int> DoomBots(List<int> Array)
         {
             int Split = Array.Count / 2;
+
             if (Array.Count <= 1)
+            {
+                return Array;
+            }
+
+            if (Runes(Array))
             {
                 return Array;
             }
@@ -23,17 +33,59 @@ namespace DOOM_SORT
             List<int> sortedRight = DoomBots(Right);
             return Energy_Absorption(sortedLeft,sortedRight);
         }
-        public void Runes()
+        static bool Runes(List<int>list)
         {
-            
+            int i = 0;
+            while (i < list.Count - 1)
+            {
+                if (list[i] <= list[i + 1])
+                {
+                    
+                    i++;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            return true;
         }
-        public List<int> Energy_Absorption(List<int>sorted1, List<int>sorted2)
+        static List<int> Energy_Absorption(List<int>sorted1, List<int>sorted2)
         {
-            
+            List<int> result = new List<int>();
+            int i = 0;
+            int j = 0;
+
+            while (i < sorted1.Count && j < sorted2.Count)
+            {
+                if (sorted1[i] < sorted2[j])
+                {
+                    result.Add(sorted1[i]);
+                    i++;
+                }
+                else
+                {
+                    result.Add(sorted2[j]);
+                    j++;
+                }
+            }
+            while (j < sorted2.Count)
+            {
+                result.Add(sorted2[j]);
+                j++;
+            }
+
+            while(i < sorted1.Count)
+            {
+                result.Add(sorted1[i]);
+                i++;
+            }
+
+            return result;
         }
-        public List<List<int>> Recreating_Reality()
+        static List<List<int>> Recreating_Reality()
         {
-            
+
         }
     }
 }
