@@ -6,12 +6,14 @@ namespace DOOM_SORT
 {
     class Doom_Sort
     {
+        static List<List<int>> Timeline = new List<List<int>>();
         static void Main(string[] args)
         {
             List<int> numbers = new List<int>([4,2,4,1]);
             List<int> sorted = DoomBots(numbers);
-            Console.WriteLine(string.Join(",", sorted)); 
-
+            Console.WriteLine(string.Join(",", sorted));
+            Recreating_Reality(Timeline);
+            Console.WriteLine("I AM DOOM!!!!");
         }
 
         static List<int> DoomBots(List<int> Array)
@@ -80,12 +82,16 @@ namespace DOOM_SORT
                 result.Add(sorted1[i]);
                 i++;
             }
-
+            Timeline.Add(result);
             return result;
         }
-        static List<List<int>> Recreating_Reality()
+        static List<List<int>> Recreating_Reality(List<List<int>> array)
         {
-
+            foreach (List<int> pile in array)
+            {
+                Console.WriteLine(string.Join(",", pile));   
+            }
+            return array;
         }
     }
 }
